@@ -80,6 +80,8 @@ Imported the result tables, created a `_Measures` table (SLA Breach Rate, Seller
 3. **Seller Analysis**: gauges for cancelled orders, delayed deliveries and on-time deliveries; cards for average review rating, seller late rate and SLA ranking with revenue; seller and date slicers.
 4. **Best and Worst Rated Sellers**: top 10 best and worst performing seller IDs.
 
+> Dashboard is available under Power BI folder.
+
 ## Key Insights
 
 - **Scale of leakage:** about 7,264 late orders put roughly **$986K** of order value and **$165K** of freight at risk.

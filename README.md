@@ -2,7 +2,7 @@
 
 An end-to-end analysis (PostgreSQL, Excel, Power BI) that quantifies how much revenue and freight value is put at risk by late deliveries on a Brazilian e-commerce marketplace, pinpoints where in the delivery chain delays originate, ranks sellers by delivery performance, and estimates how much could be recovered by reducing the SLA breach rate.
 
-![Dashboard preview](Images/Overall_leakage_and_stats.png)
+![Dashboard preview](Images\Front_page.png)
 
 ## Business Problem
 
@@ -71,11 +71,9 @@ Imported the result tables, created a `_Measures` table (SLA Breach Rate, Seller
 
 | Overall leakage and stats | Revenue recovery model | Seller analysis | Top 10 sellers |
 |---|---|---|---|
-| ![Page 1](Images/Overall_leakage_and_stats.png) | ![Page 2](Images/Revenue_recovery_model.png) | ![Page 3](Images/Seller_analysis.png) | ![Page 4](Images/Top10_stats.png) |
+| ![Page 1](Images\Front_page.png) | ![Page 2](Images/Revenue_recovery_model.png) | ![Page 3](Images/Seller_analysis.png) | ![Page 4](Images/Top10_stats.png) |
 
 ## Dashboard Pages
-
-> Keep in mind that monthly late deliveries combined all year data.
 
 1. **Revenue Dashboard**: KPI cards (late-order value, freight on late orders, SLA breach rate), Monthly Late Deliveries Trend (line chart), Delay Stage Breakdown (pie chart), date slicer and Value vs. Count toggle.
 2. **What If**: SLA reduction target slicer with cards for Dynamic Revenue Recovery and Dynamic Freight Recovery.

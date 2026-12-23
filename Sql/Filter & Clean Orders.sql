@@ -6,7 +6,7 @@ SELECT order_id,
     order_delivered_customer_date ::DATE,
     order_estimated_delivery_date ::DATE
 FROM orders
-WHERE order_status IN('Delivered', 'delivered') AND
+WHERE order_status = 'delivered' AND
 (
     (order_delivered_customer_date IS NOT NULL) AND
     (order_estimated_delivery_date IS NOT NULL)

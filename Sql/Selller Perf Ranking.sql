@@ -1,8 +1,8 @@
 WITH filtered_data AS (
     SELECT order_id,
         order_status,
-        order_delivered_customer_date ::DATE,
-        order_estimated_delivery_date ::DATE,
+        order_delivered_customer_date::DATE,
+        order_estimated_delivery_date::DATE,
         order_delivered_carrier_date::DATE AS order_delivered_carrier
     FROM orders
     WHERE order_status IN('Delivered', 'delivered') AND
@@ -53,8 +53,7 @@ aggregate_stats AS (
     FROM filtered_data
     INNER JOIN order_items ON order_items.order_id = filtered_data.order_id
     LEFT JOIN order_reviews_clean ON filtered_data.order_id = order_reviews_clean.order_id
-    GROUP BY seller_id,
-        avg_review
+    GROUP BY seller_id,avg_review
 ),
 
 seller_ranking AS (

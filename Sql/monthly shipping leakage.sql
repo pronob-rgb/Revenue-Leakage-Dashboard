@@ -11,9 +11,11 @@ WHERE order_status IN('Delivered', 'delivered') AND
         (order_delivered_customer_date IS NOT NULL) AND
         (order_estimated_delivery_date IS NOT NULL)
     )
-)
+),
 
-SELECT order_purchase_date,
+shipping_leakage_stats AS(
+SELECT 
+    TO_CHAR(order_purchase_date,'yyyy-mm') AS year_month,
     COUNT(Filtered_data.order_id) AS total_orders,
     COUNT(CASE
             WHEN order_delivered_customer_date > order_estimated_delivery_date
@@ -27,15 +29,20 @@ SELECT order_purchase_date,
         END)/COUNT(Filtered_data.order_id),2
     ) AS late_orders_pct,
 
-    SUM(CASE
+    COALESCE(SUM(CASE
             WHEN order_delivered_customer_date > order_estimated_delivery_date
                 THEN freight_value
-        END) AS late_orders_total_freight,
+        END),0) AS late_orders_total_freight,
 
-     SUM(CASE
+    COALESCE(SUM(CASE
             WHEN order_delivered_customer_date > order_estimated_delivery_date
                 THEN price
-        END) AS total_late_orders_value
+        END),0) AS total_late_orders_value
 FROM Filtered_data
 INNER JOIN order_items ON order_items.order_id = Filtered_data.order_id
-GROUP BY order_purchase_date
+GROUP BY year_month
+)
+
+SELECT *
+FROM shipping_leakage_stats
+WHERE total_late_orders > 10

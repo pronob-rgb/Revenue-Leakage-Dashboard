@@ -85,15 +85,15 @@ Imported the result tables, created a `_Measures` table (SLA Breach Rate, Seller
 
 ## Key Insights
 
-*Period: Jan 2017 to Aug 2018. Values are in Brazilian reais (R$). Monthly figures count order items (one order can contain several).*
+*Period: Jan 2017 to Aug 2018. Values are in dollars. Monthly figures count order items (one order can contain several).*
  
-- **Scale of leakage:** 7,259 late order items (6.6% of 109,872 delivered items) carried about **R$986K** of product value and **R$165K** of freight.
-- **Q1 2018 was the worst quarter:** 2,956 late items (12.5% breach rate), worth about R$383K, or 39% of all late-order value.
-- **March 2018 was the peak:** 1,447 late items worth about R$187K, an 18.1% breach rate.
+- **Scale of leakage:** 7,259 late order items (6.6% of 109,872 delivered items) carried about **R$986K** of product value and **$165K** of freight.
+- **Q1 2018 was the worst quarter:** 2,956 late items (12.5% breach rate), worth about $383K, or 39% of all late-order value.
+- **March 2018 was the peak:** 1,447 late items worth about $187K, an 18.1% breach rate.
 - **November 2017 spike:** the breach rate rose to 11.9% (1,009 late items, about R$126K) from 3.9% in October.
 - **June 2018 performed best:** the lowest breach rate, at 1.2% (81 late items).
 - **Carrier stage dominates:** about 78% of late orders were handed to the carrier by the shipping limit date, while 22% were handed over late by the seller.
-- **Recovery potential:** reducing late-order leakage by 25% would recover about **R$246K** of product value and **R$41K** of freight; a 50% reduction would recover about **R$493K** and **R$82K**
+- **Recovery potential:** reducing late-order leakage by 25% would recover about **$246K** of product value and **$41K** of freight; a 50% reduction would recover about **$493K** and **$82K**
 
 ## Recommendations
 

@@ -54,7 +54,7 @@ Split each late order into the stage where the delay started:
 
 For each stage it computes order counts, average delay in days and each stage's share of all late orders.
 
-### 6. Seller performance ranking (`Selller_Perf_Ranking.sql`)
+### 6. Seller performance ranking (`Seller_Perf_Ranking.sql`)
 Built a per-seller table with total revenue (price plus freight), total orders, on-time and late hand-overs to the carrier, late-delivery percentage, average review score (averaged per order first), and a dense rank by number of late deliveries. The top 10 best and worst sellers feed the last dashboard page.
 
 ### 7. Cancelled orders (`Cancelled_orders.sql`)

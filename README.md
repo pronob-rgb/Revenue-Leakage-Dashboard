@@ -87,7 +87,7 @@ Imported the result tables, created a `_Measures` table (SLA Breach Rate, Seller
 
 *Period: Jan 2017 to Aug 2018. Values are in dollars. Monthly figures count order items (one order can contain several).*
  
-- **Scale of leakage:** 7,259 late order items (6.6% of 109,872 delivered items) carried about **R$986K** of product value and **$165K** of freight.
+- **Scale of leakage:** 7,259 late order items (6.6% of 109,872 delivered items) carried about **$986K** of product value and **$165K** of freight.
 - **Q1 2018 was the worst quarter:** 2,956 late items (12.5% breach rate), worth about $383K, or 39% of all late-order value.
 - **March 2018 was the peak:** 1,447 late items worth about $187K, an 18.1% breach rate.
 - **November 2017 spike:** the breach rate rose to 11.9% (1,009 late items, about $126K) from 3.9% in October.

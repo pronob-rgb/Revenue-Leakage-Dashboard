@@ -1,12 +1,13 @@
-/*Calculates how many cancelled orders per seller and what is the total value of it?
-   (Total value = price*freight_value)
-*/
+/* Cancelled orders and their value per seller.
+   Value = price + freight. order_items has one row per unit, so no quantity multiplier.
+   Cancelled orders that have no item rows cannot be tied to a seller and are not included. */
+
 SELECT seller_id,
-   COUNT(order_items.order_id) AS cancelled_orders,
-   ROUND(SUM(price*freight_value),2) AS total_value
+   COUNT(DISTINCT orders.order_id) AS cancelled_orders,
+   COUNT(*) AS cancelled_items,
+   ROUND(SUM(price + freight_value),2) AS total_value
 FROM orders
-INNER JOIN order_items ON order_items.order_id = orders.order_id
+JOIN order_items ON order_items.order_id = orders.order_id
 WHERE order_status = 'canceled'
-GROUP BY seller_id,
-    order_status
-ORDER BY cancelled_orders DESC
+GROUP BY seller_id
+ORDER BY cancelled_orders DESC,total_value DESC

@@ -1,79 +1,48 @@
-WITH filtered_data AS (
-    SELECT order_id,
-        order_status,
-        order_delivered_customer_date::DATE,
-        order_estimated_delivery_date::DATE,
-        order_delivered_carrier_date::DATE AS order_delivered_carrier
-    FROM orders
-    WHERE order_status IN('Delivered', 'delivered') AND
-    (
-        (order_delivered_customer_date IS NOT NULL) AND
-        (order_estimated_delivery_date IS NOT NULL) 
-    )
-
-    ORDER BY order_delivered_customer_date ASC
+/* One row per seller. "Late" here means the SELLER handed over after the shipping limit date.
+   Rate ranking only covers sellers with at least 30 measurable orders. */
+   
+WITH seller_orders AS (
+    SELECT
+        seller_id,
+        o.order_id,
+        SUM(price + freight_value) AS revenue,
+        MAX(shipping_limit_date)::DATE AS ship_limit,
+        order_delivered_carrier_date::DATE AS handover
+    FROM orders o
+    JOIN order_items oi ON oi.order_id = o.order_id
+    WHERE order_status = 'delivered'
+      AND order_delivered_customer_date IS NOT NULL
+      AND order_estimated_delivery_date IS NOT NULL
+    GROUP BY seller_id, o.order_id, order_delivered_carrier_date
 ),
-
-order_reviews_clean AS (
-    SELECT order_id,
-        ROUND(AVG(review_score),2) AS avg_review
+reviews AS (
+    SELECT order_id, AVG(review_score) AS review_score
     FROM order_reviews
     GROUP BY order_id
 ),
-
-aggregate_stats AS (
-
-    SELECT 
+stats AS (
+    SELECT
         seller_id,
-        avg_review,
-        SUM(price+freight_value) AS total_revenue,
-        COUNT(DISTINCT filtered_data.order_id) AS total_orders,
-
-        COUNT(DISTINCT
-            CASE
-                WHEN shipping_limit_date::DATE >= order_delivered_carrier
-                THEN filtered_data.order_id
-            END) AS On_time_fulfilled_orders,
-
-        COUNT(DISTINCT
-            CASE
-                WHEN order_delivered_carrier > shipping_limit_date::DATE
-                THEN filtered_data.order_id
-            END
-        ) AS total_late_deliveries,
-
-        ROUND(100.0*COUNT(
-            CASE
-                WHEN order_delivered_carrier > shipping_limit_date::DATE
-                THEN filtered_data.order_id
-            END
-            )/COUNT(DISTINCT filtered_data.order_id),2
-        ) AS late_delivery_pct
-         
-    FROM filtered_data
-    INNER JOIN order_items ON order_items.order_id = filtered_data.order_id
-    LEFT JOIN order_reviews_clean ON filtered_data.order_id = order_reviews_clean.order_id
-    GROUP BY seller_id,avg_review
-),
-
-seller_ranking AS (
-
-    SELECT 
-        seller_id,
-        total_revenue,
-        total_orders,
-        On_time_fulfilled_orders,
-        total_late_deliveries,
-        late_delivery_pct,
-
-        DENSE_RANK() OVER(
-            ORDER BY total_late_deliveries DESC
-        ) AS sellers_revenue_ranking,
-        avg_review
-
-    FROM aggregate_stats
+        SUM(revenue) AS total_revenue,
+        COUNT(*) AS total_orders,
+        COUNT(*) FILTER (WHERE handover <= ship_limit) AS on_time_fulfilled_orders,
+        COUNT(*) FILTER (WHERE handover > ship_limit) AS total_late_deliveries,
+        ROUND(100.0 * COUNT(*) FILTER (WHERE handover > ship_limit)
+              / NULLIF(COUNT(handover),0), 2) AS late_delivery_pct,
+        COUNT(handover) AS measurable_orders,
+        ROUND(AVG(review_score), 2) AS avg_review
+    FROM seller_orders s
+    LEFT JOIN reviews r ON r.order_id = s.order_id
+    GROUP BY seller_id
 )
- SELECT *
-FROM seller_ranking
-ORDER BY sellers_revenue_ranking ASC
+SELECT
+    seller_id, total_revenue, total_orders, on_time_fulfilled_orders,
+    total_late_deliveries, late_delivery_pct,
+    DENSE_RANK() OVER (ORDER BY total_late_deliveries DESC) AS sellers_revenue_ranking,
+    avg_review,
+    CASE WHEN measurable_orders >= 30 THEN
+        DENSE_RANK() OVER (PARTITION BY measurable_orders >= 30 ORDER BY late_delivery_pct DESC)
+    END AS late_rate_rank
+FROM stats
+ORDER BY sellers_revenue_ranking, seller_id;
 

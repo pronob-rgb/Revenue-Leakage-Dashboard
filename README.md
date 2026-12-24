@@ -85,15 +85,17 @@ Imported the result tables, created a `_Measures` table (SLA Breach Rate, Seller
 
 ## Key Insights
 
-*Period: Jan 2017 to Aug 2018. Values are in dollars. Monthly figures count order items (one order can contain several).*
+*Period: Jan 2017 to Aug 2018, delivered orders only. Values are in Brazilian reais (R$). Late rates are counted per order; value and freight are summed from order items.*
  
-- **Scale of leakage:** 7,259 late order items (6.6% of 109,872 delivered items) carried about **$986K** of product value and **$165K** of freight.
-- **Q1 2018 was the worst quarter:** 2,956 late items (12.5% breach rate), worth about $383K, or 39% of all late-order value.
-- **March 2018 was the peak:** 1,447 late items worth about $187K, an 18.1% breach rate.
-- **November 2017 spike:** the breach rate rose to 11.9% (1,009 late items, about $126K) from 3.9% in October.
-- **June 2018 performed best:** the lowest breach rate, at 1.2% (81 late items).
-- **Carrier stage dominates:** about 78% of late orders were handed to the carrier by the shipping limit date, while 22% were handed over late by the seller.
-- **Recovery potential:** reducing late-order leakage by 25% would recover about **$246K** of product value and **$41K** of freight; a 50% reduction would recover about **$493K** and **$82K**
+- **Scale of leakage:** 6,531 of 96,203 orders (6.8%) arrived late, putting **R$986K** of product value and **R$165K** of freight at risk. Late orders missed the estimated date by about 10.6 days on average.
+- **Concentrated in three months:** November 2017, February 2018 and March 2018 account for 48% of all late orders.
+- **Q1 2018 was the worst quarter:** 2,657 late orders (12.9% breach rate), worth R$383K, or 39% of all late-order value.
+- **March 2018 was the peak:** 1,328 late orders worth R$187K, a 19.0% breach rate.
+- **November 2017 spike:** the breach rate jumped from 4.2% in October to 12.4% (904 late orders, R$126K).
+- **June 2018 performed best:** a 1.2% breach rate (71 late orders).
+- **Carrier stage dominates:** in 77.7% of late orders the seller handed over on time; in 22.3% the hand-over was late.
+- **Seller hand-overs are concentrated:** 10% of sellers (297 of 2,970) account for 78% of late hand-overs, while handling 53% of seller orders.
+- **Recovery potential:** assuming value scales in proportion with late deliveries, a 25% reduction would protect about **R$246K** of product value and **R$41K** of freight; a 50% reduction about **R$493K** and **R$82K**.
 
 ## Recommendations
 

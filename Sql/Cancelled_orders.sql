@@ -1,6 +1,6 @@
 /* Cancelled orders and their value per seller.
    Value = price + freight. order_items has one row per unit, so no quantity multiplier.
-   Cancelled orders that have no item rows cannot be tied to a seller and are not included. */
+   Cancelled orders that have no item rows cannot be tied to a seller and are not included.*/
 
 SELECT seller_id,
    COUNT(DISTINCT orders.order_id) AS cancelled_orders,

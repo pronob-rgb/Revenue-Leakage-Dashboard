@@ -1,7 +1,7 @@
 /* Where does the delay start? One row per delivered order, grouped by purchase month.
    Shipping delay = handed to carrier after the latest shipping limit date on the order.
    Carrier delay  = handed over on time but still arrived late.
-   Unknown = carrier hand-over date is missing. */
+   Unknown = carrier hand-over date is missing.*/
 
 WITH limits AS (
     SELECT order_id, MAX(shipping_limit_date)::DATE AS ship_limit
@@ -33,7 +33,7 @@ SELECT
 
     ROUND(100.0 * COUNT(*) FILTER (WHERE days_late > 0) / COUNT(*), 2) AS late_rate_pct,
     ROUND(100.0 * COUNT(*) FILTER (WHERE days_late > 0)
-          / SUM(COUNT(*) FILTER (WHERE days_late > 0)) OVER (), 2) AS delay_pct  -- month's share of all late orders
+          / SUM(COUNT(*) FILTER (WHERE days_late > 0)) OVER (), 2) AS delay_pct
 FROM base
 GROUP BY year_month
 ORDER BY year_month;

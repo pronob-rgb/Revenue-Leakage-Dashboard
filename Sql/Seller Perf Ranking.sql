@@ -1,5 +1,5 @@
 /* One row per seller. "Late" here means the SELLER handed over after the shipping limit date.
-   Rate ranking only covers sellers with at least 30 measurable orders. */
+   Rate ranking only covers sellers with at least 30 measurable orders.*/
    
 WITH seller_orders AS (
     SELECT

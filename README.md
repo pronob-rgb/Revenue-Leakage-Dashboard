@@ -77,7 +77,7 @@ Imported the result tables, created a `_Measures` table (SLA Breach Rate, Seller
 
 1. **Revenue Dashboard**: KPI cards (late-order value, freight on late orders, SLA breach rate), Monthly Late Deliveries Trend (line chart), Delay Stage Breakdown (pie chart), date slicer and Value vs. Count toggle.
 2. **What If**: SLA reduction target slicer with cards for Dynamic Revenue Recovery and Dynamic Freight Recovery.
-3. **Seller Analysis**: gauges for cancelled orders, delayed deliveries and on-time deliveries; cards for average review rating, seller late rate and SLA ranking with revenue; seller and date slicers.
+3. **Seller Analysis**: gauges for cancelled orders, delayed deliveries and on-time deliveries; cards for average review rating, seller late rate and SLA ranking with revenue; seller slicer.
 4. **Best and Worst Rated Sellers**: top 10 best and worst performing seller IDs.
 
 

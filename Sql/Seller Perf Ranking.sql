@@ -38,11 +38,11 @@ stats AS (
 SELECT
     seller_id, total_revenue, total_orders, on_time_fulfilled_orders,
     total_late_deliveries, late_delivery_pct,
-    DENSE_RANK() OVER (ORDER BY total_late_deliveries DESC) AS sellers_revenue_ranking,
+    DENSE_RANK() OVER (ORDER BY total_late_deliveries DESC) AS SLA_breach_ranking,
     avg_review,
     CASE WHEN measurable_orders >= 30 THEN
         DENSE_RANK() OVER (PARTITION BY measurable_orders >= 30 ORDER BY late_delivery_pct DESC)
     END AS late_rate_rank
 FROM stats
-ORDER BY sellers_revenue_ranking, seller_id;
+ORDER BY SLA_breach_ranking, seller_id;
 
